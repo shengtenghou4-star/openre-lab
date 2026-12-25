@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src blob:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>OpenRe Lab</title><style>:root{--ink:#202d52;--accent:#deeaff;--hi:#335eb7;--line:#dce2ef;--bg:#f0f4fa;--surface:#ffffff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+header,main{max-width:1240px;width:94%;margin:auto}header,.row,.word,nav,.actions{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{min-height:82px}.row,.actions{flex-wrap:wrap}header strong{font-size:1.21rem;letter-spacing:-.04em}small{display:block;font-size:.78rem;opacity:.78;font-weight:600}.word{line-height:1.3}.insignia{font-size:1.55rem;width:44px;flex:none;display:grid;place-items:center;height:44px;color:var(--accent);background:var(--ink);border-radius:14px}nav{flex-shrink:0}button,select,input,textarea{font:inherit;max-width:100%;padding:10px 13px;border:1px solid var(--line);background:var(--surface);border-radius:10px;color:inherit;min-width:0}button,select{cursor:pointer;font-size:.9rem;font-weight:600}button:hover:not(:disabled){box-shadow:0 0 0 2px var(--hi)}button:disabled{opacity:.45;cursor:default}.primary{color:var(--accent);background:var(--ink);border-color:transparent}#stat svg{vertical-align:middle}main{padding:10px 0 50px}article,aside,dialog,.panel{color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}dialog{width:min(94%,480px)}dialog::backdrop{background:#111b2bc2}dialog .row{margin-bottom:14px}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(1.85rem,3.4vw,3.05rem);letter-spacing:-.045em;line-height:1.15;margin:8px 0}h2{font-size:1.23rem}p{opacity:.86}.hero{margin:5px 0 25px}.hero small{font:bold .78rem/1.3 Consolas,monospace;letter-spacing:.12em}.hero p{max-width:860px;margin-bottom:0}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:18px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;font-size:.88rem;font-weight:600;margin-bottom:11px}label input,label select,textarea{width:100%;display:block;margin-top:5px;font-size:1rem;font-weight:400}input[type=range]{padding:0;accent-color:var(--hi)}#toast:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:13px;padding:13px 22px;z-index:9}.big{font-size:clamp(1.7rem,4vw,3.35rem);font-weight:730;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.2}.metric{padding:15px;border-radius:13px;background:var(--bg)}.metric b{font-size:1.37rem}.scroll{overflow:auto}table{width:100%;text-align:start;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid var(--line);text-align:start}th{font-size:.79rem;opacity:.85}canvas{display:block;max-width:100%}.frame{width:100%;border:none;border-radius:15px;background:#080f1f;display:block;height:calc(100dvh - 160px);min-height:440px}.bar{margin-bottom:10px;font-size:.86rem}.bar p{flex:1;margin:0;min-width:165px}.wide{width:100%}[hidden]{display:none!important}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:810px){.layout{grid-template-columns:1fr}#stat span{display:none}article,aside,.panel{padding:16px}.insignia{width:35px;height:35px;border-radius:10px}header strong{font-size:1rem}header{min-height:67px}.word{gap:6px}nav{gap:5px}nav select{min-width:0;width:94px;font-size:.79rem;padding:9px 5px}nav button{padding:9px}button{padding:9px 11px}.frame{height:calc(100dvh - 186px)}main{padding-top:3px}.hero{margin-bottom:18px}h1{font-size:1.75rem}.actions{gap:6px}}
+
+header .word{min-width:0}button,input,select{touch-action:manipulation}
+input[type=checkbox]{display:inline-block;width:auto;accent-color:var(--hi)}
+textarea{resize:vertical}canvas{width:100%;height:auto}
+.frame{min-height:420px;height:calc(100dvh - 156px)}
+.frame:fullscreen{border-radius:0;height:100dvh;min-height:0}
+.actions{gap:9px}summary{cursor:pointer}#notice{font-size:.95rem}
+.meta{margin:15px 0;font-variant-numeric:tabular-nums}
+@media(max-width:810px){.frame{height:calc(100dvh - 208px)}.bar p{flex:1 1 100%}#stat{padding:8px}.actions{gap:6px}.fields{gap:7px}label input{padding:8px}#notice{font-size:.85rem}}
+@media(max-width:390px){header strong{font-size:.88rem}.word small{font-size:.7rem}.insignia{width:28px;height:32px;font-size:1.1rem}nav select{width:85px}}
+.pillars,.cycles{display:grid;gap:8px;text-align:center;grid-template-columns:repeat(4,1fr)}
+.pillars .big{color:var(--hi);margin:10px auto;font-family:Georgia,"KaiTi",serif}
+.cycles{grid-template-columns:repeat(5,1fr)}.cycles .metric,.pillars .metric{padding:13px 4px}
+.rail{background:var(--accent);height:22px;border-radius:6px;overflow:hidden;margin:6px 0 14px}.rail div{height:100%;background:var(--hi)}
+@media(max-width:570px){.cycles{grid-template-columns:repeat(3,1fr)}.pillars{font-size:12px;gap:4px}.pillars .big{font-size:2rem}}
+</style></head><body>
+<header></header><main></main><dialog></dialog><div id="toast" role="status"></div><script>const APP={"id":"openre-lab","brand":"OpenRe Lab","icon":"≋","tag":"TREATY / SANDBOX"},TEXT={"stats":"使用统计|使用統計|Usage|利用状況|사용 통계|Uso|Utilisation|Nutzung|Uso|Статистика|الاستخدام","privacy":"默认关闭。仅在此浏览器统计近 30 天的次数，不上传。停用即清除。|預設關閉。只在此瀏覽器統計近 30 天的次數，不上傳。停用即清除。|Off by default. Counts for 30 days stay in this browser. Switch off to erase.|初期設定はオフ。30 日分の回数を端末に保存。オフで消去。|기본 꺼짐. 이 브라우저에 30일간 횟수만 저장하며 끄면 삭제합니다.|Desactivado por defecto. Recuentos locales de 30 días. Desactiva para borrar.|Désactivé par défaut. Compteurs locaux sur 30 jours. Désactiver pour effacer.|Standardmäßig aus. Zählt 30 Tage lokal. Ausschalten löscht alles im Zähler.|Desativado por padrão. Contagens locais de 30 dias. Desative para apagar.|По умолчанию выключено. Счётчики за 30 дней хранятся локально. Отключение их удаляет.|معطّل افتراضياً. تُحفظ الأعداد محلياً لمدة ٣٠ يوماً وتُمسح عند التعطيل.","opens":"打开|開啟|Opens|起動|실행|Aperturas|Ouvertures|Aufrufe|Aberturas|Запуски|مرات الفتح","uses":"操作|操作|Actions|操作|동작|Acciones|Actions|Aktionen|Ações|Действия|الإجراءات","exports":"导出次数|匯出次數|Exports|出力数|내보낸 횟수|Exportaciones|Exports|Exporte|Exportações|Выгрузки|مرات التصدير","on":"开启统计|開啟統計|Enable|有効にする|켜기|Activar|Activer|Aktivieren|Ativar|Включить|تفعيل","off":"停用并清除|停用並清除|Disable and erase|停止して消去|끄고 삭제|Desactivar y borrar|Désactiver et effacer|Ausschalten und löschen|Desativar e apagar|Отключить и очистить|تعطيل ومسح","export":"导出|匯出|Export|出力|내보내기|Exportar|Exporter|Exportieren|Exportar|Экспорт|تصدير","error":"操作失败，请检查输入和浏览器设置|操作失敗，請檢查輸入與瀏覽器設定|Check your input and browser settings|入力とブラウザ設定を確認してください|입력 및 브라우저 설정을 확인하세요|Revisa los datos y el navegador|Vérifiez les données et le navigateur|Eingaben und Browser prüfen|Confira a entrada e o navegador|Проверьте ввод и браузер|تحقق من البيانات وإعدادات المتصفح","reset":"重置|重設|Reset|リセット|초기화|Restablecer|Réinitialiser|Zurücksetzen|Redefinir|Сброс|إعادة ضبط","save":"保存|儲存|Save|保存|저장|Guardar|Enregistrer|Speichern|Salvar|Сохранить|حفظ","del":"删除|刪除|Delete|削除|삭제|Eliminar|Supprimer|Löschen|Excluir|Удалить|حذف","demo":"示例|範例|Example|例|예시|Ejemplo|Exemple|Beispiel|Exemplo|Пример|مثال","title":"再保险实验室|再保險實驗室|Reinsurance Lab|再保険ラボ|재보험 실험실|Laboratorio de reaseguro|Labo de réassurance|Rückversicherungslabor|Laboratório de resseguro|Лаборатория перестрахования|مختبر إعادة التأمين","intro":"用模拟损失比较三种独立方案。所有金额使用同一单位，仅供教学。|用模擬損失比較三種獨立方案。所有金額使用同一單位，僅供教學。|Compare three independent scenarios with synthetic losses. Use one unit throughout. For education only.|模擬損失で独立した3案を比較。単位を統一してください。学習用。|가상 손실로 세 가지 안을 각각 비교합니다. 단위를 통일하세요. 학습용입니다.|Compara tres opciones independientes con pérdidas simuladas. Usa una sola unidad. Solo didáctico.|Comparez trois options indépendantes avec des sinistres fictifs. Même unité partout. Usage pédagogique.|Drei unabhängige Varianten mit fiktiven Schäden. Einheitliche Beträge. Nur zu Lernzwecken.|Compare três opções independentes com perdas simuladas. Use a mesma unidade. Apenas didático.|Три независимых сценария с условными убытками. Одна единица измерения. Учебный пример.|قارن ثلاثة بدائل مستقلة بخسائر افتراضية. استخدم وحدة واحدة. للتعليم فقط.","events":"逐次损失 · 空格分隔，小数点用 .|逐次損失 · 空格分隔，小數點用 .|Event losses · spaces between values, decimal point|損失額 · 空白区切り、小数点は .|건별 손실 · 공백 구분, 소수점 .|Siniestros · espacios y punto decimal|Sinistres · espaces et point décimal|Schäden · Leerzeichen und Dezimalpunkt|Sinistros · espaços e ponto decimal|Убытки · пробелы и десятичная точка|الخسائر بمسافات ونقطة عشرية","quota":"成数分保|成數分保|Quota share|比例再保険|비례재보험|Cuota parte|Quote-part|Quote|Quota-parte|Квотное|حصة نسبية","occurrence":"单次超赔|單次超賠|Per occurrence|事故別超過損害|사고당 초과손해|Por evento|Par événement|Je Schadenfall|Por evento|На событие|لكل حادث","aggregate":"累计止损|累計止損|Aggregate stop loss|累積超過損害|누적 손해|Exceso agregado|Excédent cumulé|Jahresüberschaden|Excesso agregado|Совокупный убыток|وقف الخسارة الكلي","attach":"起赔点|起賠點|Attachment|免責点|개시점|Prioridad|Priorité|Einsatzpunkt|Prioridade|Приоритет|حد البدء","limit":"限额|限額|Limit|限度額|한도|Límite|Plafond|Limit|Limite|Лимит|الحد الأقصى","gross":"原始损失|原始損失|Gross losses|損失合計|총손실|Pérdida bruta|Pertes brutes|Bruttoschäden|Perdas brutas|Общие убытки|إجمالي الخسائر","net":"自留|自留|Retained|保有|보유|Retenido|Conservé|Selbstbehalt|Retido|Удержано|المحتفظ به","ceded":"分出|分出|Ceded|出再|출재|Cedido|Cédé|Abgegeben|Cedido|Передано|المحوّل","compare":"比较方案|比較方案|Compare|比較|비교|Comparar|Comparer|Vergleichen|Comparar|Сравнить|قارن","bad":"请输入 1–1000 个非负数，每项最多 10⁹|請輸入 1–1000 個非負數，每項最多 10⁹|Use 1–1000 nonnegative losses up to 10⁹ each|0〜10⁹ の値を1〜1000件入力|0~10⁹의 손실 1~1000개|De 1 a 1000 valores entre 0 y 10⁹|1 à 1000 valeurs de 0 à 10⁹|1–1000 Werte von 0 bis 10⁹|1 a 1000 valores de 0 a 10⁹|1–1000 чисел от 0 до 10⁹|أدخل من 1 إلى 1000 قيمة بين 0 و10⁹"},DATA={"losses":[0,125,300,900,1100,1750,2400,3200,4800,6500,9000,14000],"share":40,"attachment":1000,"limit":4000,"threshold":18000,"cap":20000};
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const local={get(k){try{return JSON.parse(localStorage.getItem(APP.id+'.1.'+k))}catch{return null}},set(k,v){try{localStorage.setItem(APP.id+'.1.'+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(APP.id+'.1.'+k)}catch{}}}
+const codes='zh-CN zh-TW en ja ko es fr de pt ru ar'.split(' '),languages='简体中文 繁體中文 English 日本語 한국어 Español Français Deutsch Português Русский العربية'.split(' ')
+let lang=local.get('language')||((/^zh/i.test(navigator.language))?(/tw|hk|hant/i.test(navigator.language)?'zh-TW':'zh-CN'):navigator.language.split('-')[0])
+if(!codes.includes(lang))lang='en'
+const ix=()=>codes.indexOf(lang),tr=s=>s.split('|')[ix()]||s.split('|')[2],L=k=>tr(TEXT[k])
+const $main=$('main')
+function shell(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+ document.title=L('title')+' · '+APP.brand
+ $('header').innerHTML=`<div class="word"><span class="insignia">${APP.icon}</span><div><strong>${APP.brand}</strong><small>${L('title')}</small></div></div>
+ <nav><button id="stat" title="${L('stats')}"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="3"><path d="M3 17V9 M9 17V1 M15 17V6"/></svg> <span>${L('stats')}</span></button><select id="lang" aria-label="Language">${codes.map((c,i)=>`<option value="${c}" ${c===lang?'selected':''}>${languages[i]}</option>`).join('')}</select></nav>`
+ $('#lang').onchange=e=>{lang=e.target.value;local.set('language',lang);shell();render()}
+ $('#stat').onclick=stats
+}
+const btn=(id,text,cls='')=>`<button id="${id}" class="${cls}">${text}</button>`
+function head(){return `<section class="hero"><div><small>${APP.tag}</small><h1>${L('title')}</h1><p>${L('intro')}</p></div></section>`}
+function toast(v){const o=$('#toast');o.textContent=v;clearTimeout(toast.timer);toast.timer=setTimeout(()=>o.textContent='',3000)}
+function exportFile(name,s,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.download=APP.id+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)
+}
+function readStats(){
+ let obj=local.get('events')
+ if(!obj||Array.isArray(obj)||typeof obj!=='object')return null
+ const d=Math.floor(Date.now()/86400000)
+ const size=Object.keys(obj).length
+ for(let k in obj)if(!/^\d+$/.test(k)||+k<d-29||+k>d||!Array.isArray(obj[k])||obj[k].length!==3||!obj[k].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1e7))delete obj[k]
+ if(size!==Object.keys(obj).length)local.set("events",obj)
+ return obj
+}
+function count(i=1){
+ const a=readStats();if(!a)return
+ const row=a[Math.floor(Date.now()/86400000)]??=[0,0,0]
+ row[i]++;local.set('events',a)
+}
+function stats(){
+ const d=$('dialog'),a=readStats(),s=Object.values(a||{}).reduce((v,row)=>v.map((n,i)=>n+row[i]),[0,0,0])
+ d.innerHTML=`<div class="row"><h2>${L('stats')}</h2>${btn('close','×')}</div><p>${L('privacy')}</p>${a?['opens','uses','exports'].map((k,i)=>`<div class="row"><span>${L(k)}</span><b>${s[i]}</b></div>`).join('')+btn('snapshot',L('export')):''} ${btn('opt',L(a?'off':'on'),'primary')}`
+ $('#close').onclick=()=>d.close()
+ $('#opt').onclick=()=>{if(a)local.del('events');else if(local.set('events',{}))count(0);else{d.close();toast(L('error'));return}stats()}
+ if(a)$('#snapshot').onclick=()=>exportFile('usage.json',JSON.stringify({product:APP.id,version:1,counts:s}),'application/json')
+ if(!d.open)d.showModal()
+}
+function download(name,s,mime){count(2);exportFile(name,s,mime)}
+function start(){shell();render();count(0)}
+
+const kinds=['quota','occurrence','aggregate']
+function compare(c){
+ const rows=[],totals=[0,0,0,0]
+ let prior=0
+ for(const x of c.losses){
+  const cumulative=Math.max(0,Math.min(c.cap,totals[0]+x-c.threshold))
+  const row=[x,x*(c.share/100),Math.max(0,Math.min(x-c.attachment,c.limit)),cumulative-prior]
+  prior=cumulative
+  row.forEach((v,i)=>totals[i]+=v)
+  rows.push(row)
+ }
+ return {rows,totals,retained:totals.slice(1).map(v=>totals[0]-v)}
+}
+const demo=()=>({...DATA,losses:DATA.losses.join(' ')})
+let entry=demo(),dirty=false
+function render(){
+ const field=(id,k,min=0,max=1e9)=>`<label>${L(k)}${id==='share'?' %':''}<input id="${id}" required type=number min="${min}" max="${max}" step=any value="${E(entry[id])}"></label>`
+ $main.innerHTML=head()+`<div class="layout"><div class="stack" id="result" aria-live="polite"></div>
+ <aside><form><label>${L('events')}<textarea id="losses" dir="ltr" rows="3" maxlength="24000" required>${E(entry.losses)}</textarea></label>
+ ${field('share','quota',0,100)}
+ <h3>${L('occurrence')}</h3><div class="fields">${field('attachment','attach')}${field('limit','limit',.01)}</div>
+ <h3>${L('aggregate')}</h3><div class="fields">${field('threshold','attach')}${field('cap','limit',.01)}</div>
+ <div class="actions">${btn('compute',L('compare'),'primary')}<button type="button" id="demo">${L('demo')}</button></div></form></aside></div>`
+ const clear=()=>$('#result').innerHTML='<article>→ '+L('compare')+'</article>'
+ $('form').oninput=()=>{for(const k of Object.keys(entry))entry[k]=$('#'+k).value;dirty=true;clear()}
+ $('form').onsubmit=e=>{e.preventDefault();if(show())count()}
+ $('#demo').onclick=()=>{entry=demo();dirty=false;render()}
+ if(!dirty)show();else clear()
+}
+function show(){
+ const chunks=entry.losses.trim().split(/\s+/)
+ if(chunks.length>1000||chunks.some(s=>! /^(?:\d+\.?\d*|\.\d+)$/.test(s)||Number(s)>1e9)){toast(L('bad'));return false}
+ const c={losses:chunks.map(Number)}
+ for(const k of Object.keys(entry))if(k!=='losses')c[k]=Number(entry[k])
+ const {rows,totals,retained}=compare(c),gross=totals[0],fmt=n=>n.toLocaleString(lang,{maximumFractionDigits:2})
+ $('#result').innerHTML=`<article><div class="row"><div><small>${L('gross')}</small><div class="big">${fmt(gross)}</div></div>${btn('export',L('export')+' CSV')}</div><hr>
+ ${kinds.map((k,i)=>{
+  const ceded=totals[i+1],pct=gross?100*ceded/gross:0
+  return `<div class="row"><strong>${L(k)}</strong><span>${fmt(pct)} %</span></div><div class="rail"><div style="width:${pct}%"></div></div>
+  <div class="row"><small>■ ${L('ceded')}　${fmt(ceded)}</small><small>□ ${L('net')}　${fmt(retained[i])}</small></div>${i<2?'<hr>':''}`
+ }).join('')}</article>
+ <article><h2>${L('ceded')} · ${rows.length}</h2><div class="scroll"><table><thead><tr><th>#</th>${['gross',...kinds].map(k=>'<th>'+L(k)+'</th>').join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr><td>${i+1}</td>${row.map(v=>'<td>'+fmt(v)+'</td>').join('')}</tr>`).join('')}</tbody></table></div></article>`
+ $('#export').onclick=()=>download('comparison.csv',['event,gross,quota,occurrence,aggregate',...rows.map((a,i)=>[i+1,...a].join(','))].join('\r\n'),'text/csv')
+ dirty=false;return true
+}
+
+start()
+</script></body></html>
