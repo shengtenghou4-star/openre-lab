@@ -2,7 +2,7 @@
 
 Compare three reinsurance scenarios on simulated losses.
 
-**[Try online · 在线体验](https://shengtenghou4-star.github.io/openre-lab/)** · [Download · 离线包](https://github.com/shengtenghou4-star/openre-lab/releases/download/v1.0.0-rc.2/openre-lab-v1.0.0-rc.2.zip) · [Feedback](https://github.com/shengtenghou4-star/openre-lab/issues)
+**[Try online · 在线体验](https://huggingface.co/spaces/shengtenghou4/openre-lab)** · [Download · 离线包](https://github.com/shengtenghou4-star/openre-lab/releases/download/v1.0.0-rc.2/openre-lab-v1.0.0-rc.2.zip) · [Feedback](https://github.com/shengtenghou4-star/openre-lab/issues)
 
 用同一组模拟损失比较成数分保、单次超赔和累计止损。
 
